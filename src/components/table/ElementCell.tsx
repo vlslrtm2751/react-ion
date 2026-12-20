@@ -21,6 +21,8 @@ export function ElementCell({ element }: ElementCellProps) {
       data-category={element.category}
       style={{ gridRow: element.period, gridColumn: element.group + 1 }}
       to={`/e/${element.symbol}`}
+      // 상세에서 "주기율표"를 누르면 표의 상태 그대로 돌아오게 한다 (9장).
+      state={{ fromTable: true }}
       aria-label={label}
     >
       {/* TODO(M2): 즐겨찾기 별은 favorites 스토어가 생긴 뒤에 (8.3). */}

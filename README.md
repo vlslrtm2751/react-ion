@@ -31,11 +31,26 @@ GitHub Pages 배포 주소는 `/react-ion/`을 기준으로 설정되어 있습�
 
 ## 새 원소 추가하기
 
-1. `src/elements/` 아래에 원소 기호와 같은 폴더를 만듭니다. 예: `src/elements/Sx/`
-2. 해당 폴더에 실험 컴포넌트를 `index.tsx`로 추가합니다.
-3. 같은 폴더에 `meta.ts`를 만들고 기호, 이름, 번호, period/group, 카테고리, concepts와 `done` 상태를 정의합니다.
-4. `meta.ts`의 `load` 함수에서 `() => import('./index')`를 사용해 컴포넌트를 동적으로 로드합니다.
-5. `src/registry.ts`의 원소 배열에 새 메타데이터를 추가합니다.
-6. 개발 서버에서 테이블과 `/e/<symbol>` 해시 라우트를 확인한 뒤 빌드합니다.
+원소의 `status`는 손으로 적지 않습니다. `src/elements/<기호>/index.tsx`가
+존재하면 `src/registry.ts`가 `import.meta.glob`으로 찾아 자동으로 "발견"
+처리합니다. `registry.ts`는 고치지 않습니다.
 
-계획된 원소는 구현 전까지 주기율표에서 희미하게 표시되며 클릭할 수 없습니다.
+1. `src/elements/catalog.ts`에 그 원소가 있는지 확인합니다. 없으면 번호,
+   위치(period/group), 개념, 체크리스트를 추가합니다. 원소 메타데이터는 이
+   파일 하나가 유일한 출처입니다.
+2. `src/elements/<기호>/index.tsx`를 만들고 실험 컴포넌트를 default로
+   내보냅니다. 이 순간 주기율표에 불이 들어옵니다.
+3. 직접 구현 버전을 먼저 만듭니다.
+4. 라이브러리 버전을 만들고 모드 탭으로 비교합니다
+   (`catalog.ts`의 `approach.library`가 있는 원소만).
+5. 순수 로직은 별도 파일로 빼고 테스트를 붙입니다.
+6. 모션 속도 설정·reduced-motion·키보드 대안을 연결합니다.
+7. `pnpm lint && pnpm test --run && pnpm build`를 확인하고 PR을 엽니다.
+
+스타일은 CSS Modules와 `src/styles/tokens.css`의 변수만 씁니다. 색을
+하드코딩하지 않고, 애니메이션 시간은 `--motion-scale`을 거칩니다.
+
+미발견 원소도 클릭할 수 있습니다. `#/e/<기호>`로 들어가면 그 원소에서 무엇을
+배우는지와 체크리스트를 담은 학습 계획 페이지가 나옵니다.
+
+설계 문서는 `docs/DESIGN.md`입니다.

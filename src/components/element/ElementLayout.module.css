@@ -15,8 +15,9 @@
 .back {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 6px;
-  padding: 0;
+  padding: 0 4px;
   border: 0;
   background: none;
   color: var(--muted);
@@ -35,6 +36,10 @@
 }
 
 .source {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 4px;
   margin-left: auto;
   color: var(--muted);
   font-size: 13px;

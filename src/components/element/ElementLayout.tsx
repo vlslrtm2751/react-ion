@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { CATEGORY_LABEL } from '@/elements/catalog'
-import { sourceUrl } from '@/lib/repo'
+import { ELEMENTS_DIR_URL, sourceUrl } from '@/lib/repo'
 import type { ElementEntry } from '@/types/element'
 import { Checklist } from './Checklist'
 import { ElementNav } from './ElementNav'
@@ -38,29 +38,45 @@ export function ElementLayout({ element, children }: ElementLayoutProps) {
   const category = CATEGORY_LABEL[element.category]
   const planned = element.status === 'planned'
 
-  // 앱 안에서 들어왔으면 뒤로 가서 표의 필터 상태를 유지한다 (9장).
-  const goBack = () => {
-    if (location.key === 'default') navigate('/')
-    else navigate(-1)
-  }
+  /*
+   * 표에서 들어왔을 때만 뒤로 가서 표의 상태를 그대로 되살린다 (9장).
+   * 9장은 `location.key !== 'default'`로 판정하라고 하지만, key는 첫 히스토리
+   * 항목에서만 'default'라 원소 카드를 한 번만 타도 조건이 참이 된다. 그러면
+   * "주기율표"를 눌렀을 때 표가 아니라 직전 원소로 돌아간다.
+   * TODO(M2): 필터가 URL 쿼리로 가면 `<Link to={{ pathname: '/', search }}>`
+   * 하나로 끝난다 (8.2).
+   */
+  const fromTable = Boolean(
+    (location.state as { fromTable?: boolean } | null)?.fromTable,
+  )
 
   return (
     <main className={styles.page} data-category={element.category}>
       <div className={styles.topBar}>
-        <button type="button" className={styles.back} onClick={goBack}>
-          ← 주기율표
-        </button>
+        {fromTable ? (
+          <button
+            type="button"
+            className={styles.back}
+            onClick={() => navigate(-1)}
+          >
+            ← 주기율표
+          </button>
+        ) : (
+          <Link className={styles.back} to="/">
+            ← 주기율표
+          </Link>
+        )}
         <span className={styles.breadcrumb}>
           react-ion / {element.period}주기 · {category} /{' '}
           {String(element.number).padStart(2, '0')}
         </span>
         <a
           className={styles.source}
-          href={sourceUrl(element.symbol)}
+          href={planned ? ELEMENTS_DIR_URL : sourceUrl(element.symbol)}
           target="_blank"
           rel="noreferrer"
         >
-          소스 보기 ↗
+          {planned ? 'elements 폴더 ↗' : '소스 보기 ↗'}
         </a>
       </div>
 
