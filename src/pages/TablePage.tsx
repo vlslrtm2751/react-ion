@@ -1,11 +1,12 @@
 import { PeriodicTable } from '@/components/PeriodicTable/PeriodicTable'
+import styles from './TablePage.module.css'
 
 export function TablePage() {
   return (
-    <main className="table-page">
-      <header className="page-heading">
-        <p className="eyebrow">periodic table</p>
-        <h1>react-ion</h1>
+    <main className={styles.page}>
+      <header className={styles.heading}>
+        <p className={styles.eyebrow}>periodic table</p>
+        <h1 className={styles.title}>react-ion</h1>
       </header>
       <PeriodicTable />
     </main>

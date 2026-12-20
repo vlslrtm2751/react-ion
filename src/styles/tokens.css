@@ -1,0 +1,73 @@
+:root {
+  --bg: #0b0e14;
+  --surface: #121722;
+  --surface-2: #1a2030;
+  --stage: #0e121a;
+  --line: #1e2533;
+  --line-strong: #262e40;
+
+  --text: #e8ecf4;
+  --text-2: #c9d0dc;
+  --muted: #9aa4b8;
+  --faint: #8590a6; /* 작은 글씨 최소값. 이보다 어두우면 대비 4.5:1 미달 */
+  --planned-symbol: #5d6780;
+
+  --basics: #5ec8f2;
+  --basics-bg: #10202a;
+  --basics-line: #24506a;
+  --physics: #f5a524;
+  --physics-bg: #231b0e;
+  --physics-line: #5a4214;
+  --state: #b49cff;
+  --state-bg: #1b1830;
+  --state-line: #3f3670;
+  --signature: #ff6fa8;
+  --signature-bg: #2a1422;
+  --signature-line: #5e2645;
+  --favorite: #ffd27a;
+
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-scale: 1;
+}
+
+/*
+ * OS 설정만 반영하는 기본값. M2에서 App이 모션 설정 스토어의 scale을
+ * documentElement 인라인 스타일로 덮어쓴다 (DESIGN.md 8.4).
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-scale: 0;
+  }
+}
+
+/* 카테고리 색은 data-category로 고른다. 색을 직접 쓰지 않는다. */
+[data-category] {
+  --category: var(--basics);
+  --category-bg: var(--basics-bg);
+  --category-line: var(--basics-line);
+}
+
+[data-category='physics'] {
+  --category: var(--physics);
+  --category-bg: var(--physics-bg);
+  --category-line: var(--physics-line);
+}
+
+[data-category='state'] {
+  --category: var(--state);
+  --category-bg: var(--state-bg);
+  --category-line: var(--state-line);
+}
+
+[data-category='signature'] {
+  --category: var(--signature);
+  --category-bg: var(--signature-bg);
+  --category-line: var(--signature-line);
+}

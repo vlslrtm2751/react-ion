@@ -1,0 +1,34 @@
+.experiment {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.button {
+  padding: 10px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.button:hover {
+  border-color: var(--basics-line);
+}
+
+.box {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius);
+  background: var(--basics);
+  transform: translateX(0) rotate(0);
+  transition:
+    transform calc(500ms * var(--motion-scale, 1)) var(--ease-out),
+    background calc(500ms * var(--motion-scale, 1)) var(--ease-out);
+}
+
+.active {
+  background: var(--signature);
+  transform: translateX(220px) rotate(90deg);
+}
