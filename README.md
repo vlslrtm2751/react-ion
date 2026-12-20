@@ -5,16 +5,26 @@ React 인터랙션과 애니메이션 실험을 주기율표 형태로 모으는
 
 ## 실행 방법
 
+패키지 매니저는 pnpm입니다 (`package.json`의 `packageManager` 참고).
+
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 프로덕션 빌드와 미리보기는 다음 명령을 사용합니다.
 
 ```bash
-npm run build
-npm run preview
+pnpm build
+pnpm preview
+```
+
+커밋 전에는 아래 세 가지가 통과하는지 확인합니다. CI도 같은 순서로 돌립니다.
+
+```bash
+pnpm lint
+pnpm test --run
+pnpm build
 ```
 
 GitHub Pages 배포 주소는 `/react-ion/`을 기준으로 설정되어 있습니다.
