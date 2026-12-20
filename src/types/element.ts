@@ -1,3 +1,5 @@
+import type { ComponentType } from 'react'
+
 export type ElementCategory = 'basics' | 'physics' | 'state' | 'signature'
 
 export interface ElementMeta {
@@ -12,5 +14,5 @@ export interface ElementMeta {
     animation: string[]
   }
   status: 'done' | 'planned'
-  load: () => Promise<{ default: React.ComponentType }>
+  load: () => Promise<{ default: ComponentType }>
 }
