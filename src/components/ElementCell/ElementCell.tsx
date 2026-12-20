@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
-import type { ElementMeta } from '@/types/element'
+import type { ElementEntry } from '@/types/element'
 import styles from './ElementCell.module.css'
 
 interface ElementCellProps {
-  element: ElementMeta
+  element: ElementEntry
 }
 
 export function ElementCell({ element }: ElementCellProps) {

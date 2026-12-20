@@ -1,76 +1,35 @@
-import type { ElementMeta } from '@/types/element'
-import { TrMeta } from '@/elements/Tr/meta'
+import { lazy } from 'react'
+import { catalog } from '@/elements/catalog'
+import type { ElementEntry, ExperimentModule } from '@/types/element'
 
-// TODO: Add future elements to this single registry.
-// TODO: Zustand stores can be added later for shared element state.
-const planned = (
-  symbol: string,
-  name: string,
-  number: number,
-  period: number,
-  group: number,
-  category: ElementMeta['category'],
-  react: string[],
-  animation: string[],
-): ElementMeta => ({
-  symbol,
-  name,
-  number,
-  period,
-  group,
-  category,
-  concepts: { react, animation },
-  status: 'planned',
-  // TODO: Replace this placeholder with an import for the element page.
-  load: () => Promise.resolve({ default: () => null }),
+const modules = import.meta.glob<ExperimentModule>('./elements/*/index.tsx')
+
+// './elements/Sp/index.tsx' → 'Sp'
+const loaders = new Map(
+  Object.entries(modules).map(([path, load]) => [path.split('/')[2], load]),
+)
+
+/**
+ * lazy()는 모듈 수준에서 한 번만 만든다. 렌더 안에서 호출하면 렌더마다 새
+ * 컴포넌트 타입이 되어 실험이 리마운트된다 (DESIGN.md 7장).
+ */
+export const elements: ElementEntry[] = catalog.map((spec) => {
+  const load = loaders.get(spec.symbol)
+  return {
+    ...spec,
+    status: load ? 'done' : 'planned',
+    Experiment: load ? lazy(load) : undefined,
+  }
 })
 
-export const elements: ElementMeta[] = [
-  TrMeta,
-  planned('Kf', 'Keyframes', 2, 1, 2, 'basics', ['effects'], ['keyframes']),
-  planned(
-    'Io',
-    'Interaction',
-    3,
-    1,
-    3,
-    'basics',
-    ['events'],
-    ['input feedback'],
-  ),
-  planned('Rf', 'Reflow', 4, 2, 1, 'physics', ['state'], ['spring']),
-  planned('Sp', 'Spring', 5, 2, 2, 'physics', ['memo'], ['physics']),
-  planned('Mg', 'Magnet', 6, 2, 3, 'physics', ['events'], ['pointer']),
-  planned('Dr', 'Drag', 7, 2, 4, 'physics', ['state'], ['drag']),
-  planned(
-    'Ls',
-    'Local State',
-    8,
-    3,
-    1,
-    'state',
-    ['useState'],
-    ['state transition'],
-  ),
-  planned('Fl', 'Flux', 9, 3, 2, 'state', ['context'], ['shared motion']),
-  planned(
-    'Pt',
-    'Patterns',
-    10,
-    3,
-    3,
-    'state',
-    ['custom hooks'],
-    ['composition'],
-  ),
-  planned(
-    'Rx',
-    'Signature',
-    11,
-    4,
-    1,
-    'signature',
-    ['composition'],
-    ['signature motion'],
-  ),
-]
+export const getElement = (symbol: string) =>
+  elements.find((e) => e.symbol.toLowerCase() === symbol.toLowerCase())
+
+export const getNeighbors = (number: number) => ({
+  prev: elements.find((e) => e.number === number - 1),
+  next: elements.find((e) => e.number === number + 1),
+})
+
+export const discoveredCount = elements.filter(
+  (e) => e.status === 'done',
+).length
