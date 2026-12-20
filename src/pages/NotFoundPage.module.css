@@ -1,0 +1,45 @@
+.page {
+  display: flex;
+  width: min(1100px, calc(100% - 32px));
+  min-height: 60vh;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.code {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
+
+.title {
+  margin-top: 10px;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+}
+
+.lede {
+  max-width: 48ch;
+  margin-top: 12px;
+  color: var(--text-2);
+  line-height: 1.65;
+}
+
+.link {
+  margin-top: 28px;
+  padding: 10px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 14px;
+  transition: border-color calc(160ms * var(--motion-scale, 1)) var(--ease-out);
+}
+
+.link:hover {
+  border-color: var(--basics-line);
+}

@@ -17,6 +17,18 @@ export const COMMON_CHECKLIST = {
 } as const
 
 /**
+ * 한 원소의 전체 체크리스트 — 공통 항목 + 원소별 추가 항목 (DESIGN.md 6.1).
+ * approach.library가 없으면 "라이브러리 버전" 항목을 뺀다.
+ */
+export const checklistFor = (spec: ElementSpec) => [
+  COMMON_CHECKLIST.manual,
+  ...(spec.approach.library ? [COMMON_CHECKLIST.library] : []),
+  COMMON_CHECKLIST.motionSettings,
+  COMMON_CHECKLIST.reducedMotion,
+  ...(spec.checklist ?? []),
+]
+
+/**
  * 원소 메타데이터의 유일한 출처 (DESIGN.md 6장).
  *
  * symbol은 `src/elements/<symbol>/` 폴더 이름과 정확히 같아야 한다.
